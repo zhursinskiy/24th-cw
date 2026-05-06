@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Product list with cart</title>
+  <style>
+    #container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 650px;
+      gap: 20px;
+      height: 1000px;
+    }
+
+    .width {
+      width: 180px;
+      border-radius: 5px;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Desserts</h1>
+  <div id="container">
+  </div>
+</body>
+<script>
+  const url = `/data.json`;
+  const container = document.getElementById("container")
+  async function addNewFood() {
+    const response = await fetch(url);
+    const data = await response.json();
+    const nineCountries = data.slice(0, 9);
+    console.log(nineCountries);
+    for (let i = 0; i < 9; i++) {
+      const country = document.createElement("div")
+      country.innerHTML = `
+          <div class=column>
+            <img src="${nineCountries[i].image.desktop}" class="width"/>
+            <span>${nineCountries[i].category}</span>
+            <strong>${nineCountries[i].name}</strong>
+            <span>$${nineCountries[i].price}</span>
+          </div>
+            `;
+      container.appendChild(country)
+    }
+  }
+  window.addEventListener("load", addNewFood)
+</script>
+
+</html>
